@@ -26,7 +26,7 @@ public class ShopTypeController {
     private IShopTypeService typeService;
 
     /**
-     * 查询店铺类型差那俩修改
+     * 查询店铺类型
      * @return
      */
     @GetMapping("list")

@@ -64,7 +64,6 @@ public class RefreshTokenInterceptor implements HandlerInterceptor {
     @Override
     public void afterCompletion(HttpServletRequest request, HttpServletResponse response, Object handler, Exception ex) throws Exception {
         //移除用户
-        log.info("用户结束了");
         UserHolder.removeUser();
     }
 }
