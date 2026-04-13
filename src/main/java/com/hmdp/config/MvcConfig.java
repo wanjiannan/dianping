@@ -27,6 +27,7 @@ public class MvcConfig implements WebMvcConfigurer {
                         "/shop-type/**",
                         "/upload/**",
                         "/voucher/**",
+//                        "/voucher-order/**",
                         "/blog/hot").order(1);//拦截未登录用户
 
     }

@@ -88,7 +88,7 @@ public class CacheClient {
         stringRedisTemplate.delete(key);
     }
 
-    public <R,ID>R  queryWithLogicalExpire(
+    public <R,ID>R  queryWithLogicalExpire(//使用逻辑过期的方式要提前加载，不然没有就是一直没有。
             String keyPrefix,ID id,Class<R> type,Function<ID,R> dbFallback,Long time, TimeUnit unit) {//解决缓存穿透
 
         String  key= keyPrefix + id;

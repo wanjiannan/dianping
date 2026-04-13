@@ -1,2 +1,22 @@
-package com.hmdp.config;public class RedissonConfig {
+package com.hmdp.config;
+
+import org.redisson.Redisson;
+import org.redisson.api.RedissonClient;
+import org.redisson.config.Config;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.stereotype.Component;
+
+@Configuration
+public class RedissonConfig {
+
+    @Bean
+    public RedissonClient redssionClient(){
+        //配置
+        Config config = new Config();
+        config.useSingleServer().setAddress("redis://localhost:6379").setPassword("123456");
+
+        //创建RedissonConfig对象
+        return Redisson.create(config);
+    }
 }
